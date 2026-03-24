@@ -1,0 +1,11 @@
+{
+  "type": "record",
+  "name": "WalletBalanceUpdated",
+  "fields": [
+    {"name": "walletId", "type": "string"},
+    {"name": "userId", "type": "string"},
+    {"name": "newBalance", "type": "double"},
+    {"name": "changeAmount", "type": "double"},
+    {"name": "reason", "type": "string"}
+  ]
+}

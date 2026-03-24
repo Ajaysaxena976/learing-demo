@@ -1,0 +1,37 @@
+{
+  "name": "dr-projection-service",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/dr-projection-service/src",
+  "projectType": "application",
+  "tags": [
+    "type:service",
+    "layer:projections"
+  ],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "outputPath": "dist/apps/dr-projection-service",
+        "rootDir": ".",
+        "main": "apps/dr-projection-service/src/main.ts",
+        "tsConfig": "apps/dr-projection-service/tsconfig.json",
+        "assets": []
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": [
+        "{options.outputFile}"
+      ]
+    },
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npx nodemon --watch apps/dr-projection-service/src --ext ts --exec \"node -r ts-node/register -r tsconfig-paths/register\" apps/dr-projection-service/src/main.ts"
+      }
+    }
+  }
+}

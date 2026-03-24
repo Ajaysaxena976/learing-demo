@@ -1,0 +1,88 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "rootDir": ".",
+    "module": "commonjs",
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "baseUrl": ".",
+    "paths": {
+      "@platform/*": [
+        "libs/*/src/index.ts"
+      ],
+      "@magnum/*": [
+        "libs/*/src/index.ts"
+      ],
+      "@platform/auth": [
+        "libs/auth/src/index.ts"
+      ],
+      "@magnum/auth": [
+        "libs/auth/src/index.ts"
+      ],
+      "@platform/config": [
+        "libs/config/src/index.ts"
+      ],
+      "@magnum/config": [
+        "libs/config/src/index.ts"
+      ],
+      "@platform/kafka": [
+        "libs/kafka/src/index.ts"
+      ],
+      "@magnum/kafka": [
+        "libs/kafka/src/index.ts"
+      ],
+      "@platform/nats": [
+        "libs/nats/src/index.ts"
+      ],
+      "@magnum/nats": [
+        "libs/nats/src/index.ts"
+      ],
+      "@platform/observability": [
+        "libs/observability/src/index.ts"
+      ],
+      "@magnum/observability": [
+        "libs/observability/src/index.ts"
+      ],
+      "@platform/types": [
+        "libs/types/src/index.ts"
+      ],
+      "@magnum/types": [
+        "libs/types/src/index.ts"
+      ],
+      "@platform/bootstrap": [
+        "libs/bootstrap/src/index.ts"
+      ],
+      "@magnum/bootstrap": [
+        "libs/bootstrap/src/index.ts"
+      ],
+      "@platform/architecture-intelligence": [
+        "libs/architecture-intelligence/src/index.ts"
+      ],
+      "@magnum/architecture-intelligence": [
+        "libs/architecture-intelligence/src/index.ts"
+      ],
+      "@platform/self-healing": [
+        "libs/self-healing/src/index.ts"
+      ],
+      "@magnum/self-healing": [
+        "libs/self-healing/src/index.ts"
+      ]
+    }
+  },
+  "exclude": [
+    "node_modules",
+    "tmp",
+    "tools/**/files"
+  ],
+  "ts-node": {
+    "transpileOnly": true,
+    "preferTsExts": true
+  }
+}

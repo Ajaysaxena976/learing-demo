@@ -1,0 +1,33 @@
+{
+  "name": "@platform/self-healing",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/self-healing/src",
+  "projectType": "library",
+  "tags": [
+    "scope:shared",
+    "layer:shared"
+  ],
+  "targets": {
+    "lint": {
+      "executor": "@nx/linter:eslint",
+      "outputs": [
+        "{options.outputFile}"
+      ],
+      "options": {
+        "lintFilePatterns": [
+          "libs/self-healing/**/*.ts"
+        ]
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": [
+        "{workspaceRoot}/coverage/{projectRoot}"
+      ],
+      "options": {
+        "jestConfig": "libs/self-healing/jest.config.ts",
+        "passWithNoTests": true
+      }
+    }
+  }
+}

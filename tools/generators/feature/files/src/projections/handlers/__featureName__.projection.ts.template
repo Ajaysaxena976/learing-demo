@@ -1,0 +1,3 @@
+export const <%= featurePropertyName %>Projection = async (event: any) => {
+    console.log('Projecting event to read model', event);
+}

@@ -1,0 +1,25 @@
+{
+    "$schema": "http://json-schema.org/schema",
+    "cli": "nx",
+    "id": "feature",
+    "type": "object",
+    "properties": {
+        "name": {
+            "type": "string",
+            "description": "The name of the feature (e.g. register-user)",
+            "$default": {
+                "$source": "argv",
+                "index": 0
+            }
+        },
+        "service": {
+            "type": "string",
+            "description": "The name of the service to add the feature to (e.g. accounts)",
+            "x-prompt": "Which service should this feature be added to?"
+        }
+    },
+    "required": [
+        "name",
+        "service"
+    ]
+}

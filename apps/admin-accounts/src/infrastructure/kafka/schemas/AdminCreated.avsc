@@ -1,0 +1,9 @@
+{
+  "type": "record",
+  "name": "AdminCreated",
+  "fields": [
+    {"name": "adminId", "type": "string"},
+    {"name": "email", "type": "string"},
+    {"name": "role", "type": "string"}
+  ]
+}

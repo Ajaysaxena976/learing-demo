@@ -1,0 +1,12 @@
+import preset from '../../jest.preset';
+
+export default {
+    ...preset,
+    displayName: '<%= fileName %>',
+    testEnvironment: 'node',
+    transform: {
+        '^.+\\.[tj]s$': ['ts-jest', { tsconfig: '<rootDir>/tsconfig.app.json' }]
+    },
+    moduleFileExtensions: ['ts', 'js', 'html'],
+    coverageDirectory: '../../coverage/apps/<%= fileName %>'
+};

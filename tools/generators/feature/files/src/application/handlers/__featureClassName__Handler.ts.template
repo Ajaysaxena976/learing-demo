@@ -1,0 +1,26 @@
+import { <%= featureClassName %> } from '../commands/<%= featureClassName %>';
+import { <%= featureClassName %>Aggregate } from '../../domain/entities/<%= featureClassName %>Aggregate';
+import { <%= featureClassName %>Repo } from '../../infrastructure/db/repositories/<%= featureName %>.repo';
+import { connection } from '../../infrastructure/db/connection'; // Assumed connection export
+
+export class <%= featureClassName %>Handler {
+  async handle(command: <%= featureClassName %>): Promise<void> {
+    // 1. Transaction scope
+    /* 
+    await connection.transaction(async (trx) => {
+        // 2. Load Aggregate
+        const aggregate = new <%= featureClassName %>Aggregate(command.payload.id);
+        
+        // 3. Apply Rules
+        aggregate.doSomething();
+
+        // 4. Persist State
+        await <%= featureClassName %>Repo.save(aggregate, trx);
+
+        // 5. Outbox Event
+        await saveOutboxEvent(aggregate.getUncommittedEvents(), trx);
+    }); 
+    */
+    console.log('Handling', command);
+  }
+}

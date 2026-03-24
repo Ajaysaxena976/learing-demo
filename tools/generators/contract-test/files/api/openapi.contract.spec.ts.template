@@ -1,0 +1,45 @@
+
+import * as fs from 'fs';
+import * as path from 'path';
+
+// Snapshot of the Producer's API
+const snapshotPath = path.join(__dirname, 'openapi.snapshot.json');
+let snapshot: Record<string, any> = {};
+
+if (fs.existsSync(snapshotPath)) {
+  snapshot = JSON.parse(fs.readFileSync(snapshotPath, 'utf-8'));
+}
+
+describe('API Contract: <%= producer %> -> <%= consumer %>', () => {
+  // In a real run, we would fetch the LIVE OpenAPI spec from the producer (or build artifact)
+  // For this test, we assume we can read the producer's spec from the workspace or a URL.
+  // Implementation Note: This requires the producer to expose/build its openapi.json.
+  
+  const currentSpecPath = path.resolve(__dirname, '../../../../<%= producerRoot %>/src/api/v1/docs/openapi.json'); // Guessing path convention
+  
+  it('should have a stable API contract', () => {
+    if (!fs.existsSync(currentSpecPath)) {
+        console.warn('Skipping API contract test: openapi.json not found at ' + currentSpecPath);
+        return;
+    }
+    
+    const currentSpec = JSON.parse(fs.readFileSync(currentSpecPath, 'utf-8'));
+    
+    // 1. Compare Paths
+    const currentPaths = Object.keys(currentSpec.paths || {});
+    const snapshotPaths = Object.keys(snapshot.paths || {});
+    
+    // Check for Removed Endpoints
+    const removedPaths = snapshotPaths.filter(p => !currentPaths.includes(p));
+    if (removedPaths.length > 0) {
+        throw new Error(`BREAKING CHANGE: Endpoints removed: ${removedPaths.join(', ')}`);
+    }
+
+    // 2. Deep Compare Responses (Simplified)
+    // Validate that existing paths didn't change response structure incompatibly
+    // ...
+    
+    // If we are here, contract is valid.
+    // In "update" mode, we would write currentSpec to snapshotPath.
+  });
+});

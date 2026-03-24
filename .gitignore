@@ -1,0 +1,64 @@
+# Dependencies
+node_modules/
+
+# Build Output
+dist/
+build/
+out/
+
+# Nx & Angular/React Console
+.nx/cache
+.nx/workspace-data
+# Keep other files in .nx if relevant, but usually these are the main ones to ignore. 
+# Sometimes people ignore the whole .nx folder if they don't use Nx Cloud or specialized local config.
+# For safety, often just .nx/cache is sufficient, but let's see. 
+# Many repos ignore the whole .nx folder if it's just local execution artifacts. 
+# The user's directory listing shows a top level .nx folder. 
+# Standard Nx gitignore often is:
+# .nx/cache
+# .nx/workspace-data
+
+# Environment Variables
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+logs/
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Testing & Coverage
+coverage/
+junit.xml
+
+# Temporary
+tmp/
+
+# Prisma
+generated/
+
+# Misc
+.docusaurus/
+.angular/
+
+
+infra/postgres-data/
+.agent/
+sonar-project.properties*
+
+# Prisma Migrations (Must be tracked)
+!**/prisma/migrations/
+github-sa-key.json
+github-sa-key.json

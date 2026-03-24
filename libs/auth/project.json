@@ -1,0 +1,39 @@
+{
+  "name": "auth",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/auth/src",
+  "projectType": "library",
+  "tags": [
+    "scope:shared",
+    "layer:shared"
+  ],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "outputPath": "dist/libs/auth",
+        "rootDir": ".",
+        "tsConfig": "libs/auth/tsconfig.json",
+        "packageJson": "libs/auth/package.json",
+        "main": "libs/auth/src/index.ts",
+        "assets": [
+          "libs/auth/*.md"
+        ]
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": [
+        "{options.outputFile}"
+      ],
+      "options": {
+        "lintFilePatterns": [
+          "libs\\auth/**/*.ts"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "types",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/types/src",
+  "projectType": "library",
+  "tags": [
+    "scope:shared",
+    "layer:shared"
+  ],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "outputPath": "dist/libs/types",
+        "rootDir": ".",
+        "tsConfig": "libs/types/tsconfig.json",
+        "packageJson": "libs/types/package.json",
+        "main": "libs/types/src/index.ts",
+        "assets": [
+          "libs/types/*.md"
+        ]
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": [
+        "{options.outputFile}"
+      ],
+      "options": {
+        "lintFilePatterns": [
+          "libs\\types/**/*.ts"
+        ]
+      }
+    }
+  }
+}

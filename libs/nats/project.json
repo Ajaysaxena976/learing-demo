@@ -1,0 +1,39 @@
+{
+  "name": "nats",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/nats/src",
+  "projectType": "library",
+  "tags": [
+    "scope:shared",
+    "layer:shared"
+  ],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "outputPath": "dist/libs/nats",
+        "rootDir": ".",
+        "tsConfig": "libs/nats/tsconfig.json",
+        "packageJson": "libs/nats/package.json",
+        "main": "libs/nats/src/index.ts",
+        "assets": [
+          "libs/nats/*.md"
+        ]
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": [
+        "{options.outputFile}"
+      ],
+      "options": {
+        "lintFilePatterns": [
+          "libs\\nats/**/*.ts"
+        ]
+      }
+    }
+  }
+}

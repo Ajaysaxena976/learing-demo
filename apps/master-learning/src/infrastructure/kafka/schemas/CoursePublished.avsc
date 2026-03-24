@@ -1,0 +1,9 @@
+{
+  "type": "record",
+  "name": "CoursePublished",
+  "fields": [
+    {"name": "courseId", "type": "string"},
+    {"name": "title", "type": "string"},
+    {"name": "publishedAt", "type": "string"}
+  ]
+}

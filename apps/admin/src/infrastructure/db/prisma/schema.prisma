@@ -1,0 +1,146 @@
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated"
+}
+
+model Skill {
+  id        String   @id @default(uuid())
+  name      String   @unique
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("skills")
+}
+
+model YearsOfExperience {
+  id        String   @id @default(uuid())
+  name      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("years_of_experience")
+}
+
+model Country {
+  id        String   @id @default(uuid())
+  name      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("countries")
+}
+
+// prisma/schema.prisma
+
+model CountryCode {
+  id            String    @id @default(cuid())
+  countryName   String    @map("country_name")
+  iso2          String    @unique @db.Char(2)
+  iso3          String    @unique @db.Char(3)
+  dialCode      String    @map("dial_code")
+  flagEmoji     String?   @map("flag_emoji")
+  numericCode   String?   @map("numeric_code")
+  displayOrder  Int       @default(0) @map("display_order")
+  isActive      Boolean   @default(true) @map("is_active")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  @@map("country_codes")
+}
+
+
+model Subject {
+  id        String   @id @default(uuid())
+  name      String   @unique
+  createdAt DateTime @default(now())
+}
+
+model DocumentType {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("document_types")
+}
+
+//language model
+ 
+model Language {
+  id           String  @id @default(uuid())
+  localeCode   String  @unique
+  languageName String
+  countryName  String
+  countryCode  String
+  flag         String
+  isActive     Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("languages")
+}
+
+
+model EducationLevel {
+  id           String   @id @default(uuid())
+  name         String   @unique
+  displayOrder Int
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("education_levels")
+}
+
+
+model Timezone {
+  id        String   @id @default(uuid())
+  city      String
+  region    String
+  country   String
+  offset    Float
+  display   String
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+
+model Outbox {
+  id            String   @id @default(uuid())
+  aggregate_type String
+  aggregate_id   String
+  event_type     String
+  payload        Json
+  metadata       Json?
+  published      Boolean  @default(false)
+  created_at     DateTime @default(now())
+
+  @@index([published, created_at])
+  @@map("outbox")
+}
+
+model ConsumerOffsets {
+  topic     String
+  partition Int
+  offset    BigInt
+  updated_at DateTime @default(now())
+
+  @@id([topic, partition])
+  @@map("consumer_offsets")
+}
+
+// Add domain specific models below
+
+model Policy {
+  id    String @id
+  name  String
+  rules Json
+  @@map("policies")
+}  

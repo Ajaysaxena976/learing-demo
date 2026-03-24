@@ -1,0 +1,180 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Outbox {
+  id             String   @id @default(uuid())
+  aggregate_type String
+  aggregate_id   String
+  event_type     String
+  payload        Json
+  metadata       Json?
+  published      Boolean  @default(false)
+  created_at     DateTime @default(now())
+
+  @@index([published, created_at])
+  @@map("outbox")
+}
+
+model ConsumerOffsets {
+  topic      String
+  partition  Int
+  offset     BigInt
+  updated_at DateTime @default(now())
+
+  @@id([topic, partition])
+  @@map("consumer_offsets")
+}
+
+model EmailVerification {
+  email      String   @id
+  token      String   @unique
+  isVerified Boolean  @default(false)
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  context    String?  @default("user") // "user" or "validator"
+
+  @@map("email_verifications")
+}
+
+model User {
+  id               String            @id @default(uuid())
+  email            String            @unique
+  name             String
+  password         String
+  role             String?
+  instituteId      String?           @map("institute_id")
+  assignedRoleId   String?           @map("assigned_role_id")
+  registrationDate DateTime          @default(now()) @map("created_at")
+  updatedAt        DateTime          @updatedAt @map("updated_at")
+  kycStatus        KycStatus         @default(VERIFIED) @map("kyc_status")
+  emailVerified    Boolean           @default(false)
+  lastLoginAt      DateTime?
+  lastLoginIp      String?
+  status           AccountStatus     @default(ACTIVE)
+  validatorId      String?           @unique @map("validator_id")
+  studentProfile   StudentProfile?
+  subscription     UserSubscription?
+  wallet           UserWallet?
+
+  @@map("users")
+}
+
+model InstituteRole {
+  id          String   @id @default(uuid())
+  instituteId String   @map("institute_id")
+  name        String
+  permissions Json     @default("[]")
+  description String?
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("institute_roles")
+}
+
+model StudentProfile {
+  id                    String                @id @default(uuid())
+  userId                String                @unique @map("user_id")
+  timeZone              String?
+  currentLevel          Int                   @default(1)
+  badges                Json?
+  referralCode          String?               @unique
+  preferences           Json?
+  updatedAt             DateTime              @updatedAt
+  accessGeoLocation     Boolean               @default(false) @map("access_geo_location")
+  address               String?
+  areaAddress           String?               @map("area_address")
+  boardOrUniversityName String?               @map("board_or_university_name")
+  countryCode           String?               @map("country_code")
+  difficultyPreference  DifficultyPreference? @map("difficulty_preference")
+  email                 String?
+  firstName             String?
+  languages             String[]              @default([])
+  lastName              String?
+  lastEducation         String?               @map("last_education")
+  latitude              Float?
+  learningGoals         String[]              @default([]) @map("learning_goals")
+  learningPace          String[]              @default([]) @map("learning_pace")
+  longitude             Float?
+  mobileNumber          String?               @map("mobile_number")
+  preferredLearningMode String[]              @default([]) @map("preferred_learning_mode")
+  schoolOrCollegeName   String?               @map("school_or_college_name")
+  skills                String[]              @default([])
+  studentImgUrl         String?               @map("student_img_url")
+  user                  User                  @relation(fields: [userId], references: [id])
+
+  @@map("student_profiles")
+}
+
+model UserWallet {
+  id            String   @id @default(uuid())
+  userId        String   @unique
+  balance       Decimal  @default(0.0)
+  rewardPoints  Int      @default(0)
+  walletAddress String?
+  walletType    String?
+  updatedAt     DateTime @updatedAt
+  user          User     @relation(fields: [userId], references: [id])
+
+  @@map("user_wallets")
+}
+
+model UserSubscription {
+  id         String    @id @default(uuid())
+  userId     String    @unique
+  planName   String?
+  startDate  DateTime?
+  expiryDate DateTime?
+  isActive   Boolean   @default(false)
+  user       User      @relation(fields: [userId], references: [id])
+
+  @@map("user_subscriptions")
+}
+
+enum KycStatus {
+  PENDING
+  VERIFIED
+  BLOCK
+}
+
+enum AccountStatus {
+  ACTIVE
+  SUSPENDED
+  BLOCKED
+}
+
+enum DifficultyPreference {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+}
+
+model ValidatorNomination {
+  id                String           @id @default(uuid())
+  email             String           @unique
+  firstName         String
+  lastName          String
+  mobileNumber      String?
+  country           String?
+  nominationDetails Json
+  status            NominationStatus @default(SUBMITTED)
+  validatorId       String?          @unique @map("validator_id")
+  adminRemarks      String?
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+
+  @@map("validator_nominations")
+}
+
+enum NominationStatus {
+  SUBMITTED
+  UNDER_REVIEW
+  APPROVED
+  REJECTED
+}

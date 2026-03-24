@@ -1,0 +1,107 @@
+{
+  "name": "accounts",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/accounts/src",
+  "projectType": "application",
+  "tags": [
+    "type:service",
+    "layer:application",
+    "layer:api"
+  ],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "dependsOn": [
+        "prisma:generate"
+      ],
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "outputPath": "dist/apps/accounts",
+        "rootDir": ".",
+        "main": "apps/accounts/src/main.ts",
+        "tsConfig": "apps/accounts/tsconfig.json",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/accounts/src/infrastructure/db/prisma",
+            "ignore": [
+              "generated/**"
+            ],
+            "output": "infrastructure/db/prisma"
+          }
+        ]
+      }
+    },
+    "serve": {
+      "executor": "nx:run-commands",
+      "dependsOn": [
+        "prisma:generate",
+        "prisma:deploy"
+      ],
+      "options": {
+        "command": "npx nodemon --quiet --watch apps/accounts/src --ignore \"**/generated/**\" --ext ts --exec \"node -r ts-node/register -r ts-node/register -r tsconfig-paths/register\" apps/accounts/src/main.ts"
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": [
+        "{workspaceRoot}/coverage/{projectRoot}"
+      ],
+      "options": {
+        "jestConfig": "apps/accounts/jest.config.ts",
+        "passWithNoTests": true
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": [
+        "{options.outputFile}"
+      ],
+      "options": {
+        "lintFilePatterns": [
+          "apps/accounts/**/*.ts"
+        ]
+      }
+    },
+    "debug": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "echo Project Found!"
+      }
+    },
+    "prisma:generate": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "pnpm exec prisma generate --schema=apps/accounts/src/infrastructure/db/prisma/schema.prisma"
+      },
+      "inputs": [
+        "{projectRoot}/src/infrastructure/db/prisma/schema.prisma"
+      ],
+      "cache": true
+    },
+    "prisma:migrate": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "pnpm exec prisma migrate dev --schema=apps/accounts/src/infrastructure/db/prisma/schema.prisma"
+      }
+    },
+    "prisma:deploy": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "pnpm exec prisma db push --schema=apps/accounts/src/infrastructure/db/prisma/schema.prisma --accept-data-loss"
+      }
+    },
+    "deploy": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "echo 'Production Deploy Started'"
+      },
+      "dependsOn": [
+        "prisma:deploy",
+        "build"
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+    "extends": "../../.eslintrc.json",
+    "ignorePatterns": [
+        "!**/*"
+    ],
+    "overrides": [
+        {
+            "files": [
+                "*.ts",
+                "*.tsx",
+                "*.js",
+                "*.jsx"
+            ],
+            "parserOptions": {
+                "project": [
+                    "tools/generators/service/files/tsconfig.app.json"
+                ]
+            },
+            "rules": {}
+        }
+    ]
+}

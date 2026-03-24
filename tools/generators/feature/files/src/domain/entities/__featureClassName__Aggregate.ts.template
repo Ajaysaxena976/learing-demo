@@ -1,0 +1,7 @@
+export class <%= featureClassName %>Aggregate {
+    constructor(public readonly id: string) {}
+
+    doSomething() {
+        // logic
+    }
+}

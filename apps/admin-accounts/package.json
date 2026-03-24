@@ -1,0 +1,33 @@
+{
+  "name": "@magnum/admin-accounts",
+  "version": "1.0.0",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "npx prisma migrate deploy --schema=./src/infrastructure/db/prisma/schema.prisma && npx prisma generate --schema=./src/infrastructure/db/prisma/schema.prisma && node ../../dist/apps/admin-accounts/main.js",
+    "dev": "ts-node src/main.ts",
+    "seed": "ts-node src/seed-questions.ts",
+    "seed:admin-user": "ts-node src/seed-admin.ts",
+    "seed:languages": "ts-node src/application/commands/seed/index.ts",
+     "seed:roles": "ts-node src/seed.ts",
+     "seed:master-seed.ts": "ts-node src/master-seed.ts"
+  },
+  "dependencies": {
+    "@magnum/types": "workspace:*",
+    "@magnum/kafka": "workspace:*",
+    "@magnum/nats": "workspace:*",
+    "express": "^4.18.2",
+    "uuid": "^9.0.0",
+    "dotenv": "^16.0.3",
+    "@magnum/observability": "workspace:*",
+    "@platform/bootstrap": "workspace:*",
+    "@platform/architecture-intelligence": "workspace:*",
+    "@platform/self-healing": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "@types/node": "^20.0.0",
+    "@types/express": "^4.17.17",
+    "@types/uuid": "^9.0.1"
+  }
+}

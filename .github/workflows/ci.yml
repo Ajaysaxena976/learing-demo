@@ -1,0 +1,25 @@
+name: Magnum CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+      - run: npm ci
+      - name: Lint (and enforce architecture)
+        run: npx nx affected --target=lint --parallel
+      - name: Test
+        run: npx nx affected --target=test --parallel
+      - name: Build
+        run: npx nx affected --target=build --parallel

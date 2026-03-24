@@ -1,0 +1,11 @@
+import { MagnumEvent } from '@platform/types';
+
+export class <%= featureClassName %>Completed implements MagnumEvent {
+    readonly type = '<%= featureClassName %>Completed';
+    readonly aggregateType = '<%= featureClassName %>';
+    
+    constructor(
+        public readonly aggregateId: string,
+        public readonly payload: any
+    ) {}
+}

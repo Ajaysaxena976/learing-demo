@@ -1,0 +1,8 @@
+import { z } from 'zod';
+
+export const <%= featureClassName %>Schema = z.object({
+  // define props here
+  id: z.string().uuid(),
+});
+
+export type <%= featureClassName %>Dto = z.infer<typeof <%= featureClassName %>Schema>;

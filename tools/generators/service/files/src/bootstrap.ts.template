@@ -1,0 +1,8 @@
+import { startOutboxWorker } from './infrastructure/db/outbox';
+
+export async function bootstrap() {
+    console.log('Bootstrapping <%= fileName %> service...');
+
+    // Enforce Outbox Guarantee
+    await startOutboxWorker();
+}

@@ -1,0 +1,16 @@
+import { Request, Response } from 'express';
+import { <%= featureClassName %> } from '../../application/commands/<%= featureClassName %>';
+// import handler injection via DI container or bootstrap logic in real app
+
+export const <%= featurePropertyName %>Controller = async (req: Request, res: Response) => {
+  try {
+    const command = new <%= featureClassName %>(req.body);
+    // In a real generic implementation, we would dispatch this command via a bus
+    // await commandBus.dispatch(command);
+    
+    // For scaffolding purposes:
+    res.status(202).json({ status: 'accepted', commandId: 'uuid' });
+  } catch (err: any) {
+    res.status(400).json({ error: err.message });
+  }
+};

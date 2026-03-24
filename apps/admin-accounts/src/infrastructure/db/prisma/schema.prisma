@@ -1,0 +1,143 @@
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated"
+}
+
+
+//language model
+ 
+model Language {
+  id           String  @id @default(uuid())
+  localeCode   String  @unique
+  languageName String
+  countryName  String
+  countryCode  String
+  flag         String
+  isActive     Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("languages")
+}
+
+
+model Outbox {
+  id            String   @id @default(uuid())
+  aggregate_type String
+  aggregate_id   String
+  event_type     String
+  payload        Json
+  metadata       Json?
+  published      Boolean  @default(false)
+  created_at     DateTime @default(now())
+
+  @@index([published, created_at])
+  @@map("outbox")
+}
+
+model ConsumerOffsets {
+  topic     String
+  partition Int
+  offset    BigInt
+  updated_at DateTime @default(now())
+
+  @@id([topic, partition])
+  @@map("consumer_offsets")
+}
+
+// Add domain specific models below
+
+model Admin {
+  id        String   @id
+  email     String   @unique
+  password  String?  // Stored in Keycloak, but maybe useful to cache? No, keep it clean.
+  roleId    String   @map("role_id")
+  role      Role     @relation(fields: [roleId], references: [id])
+  // OTP Fields
+  otpCode      String?  @map("otp_code")
+  otpExpiresAt DateTime? @map("otp_expires_at")
+  
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("admins")
+}
+
+// ... Role/Permission models ...
+
+model SecurityQuestion {
+  id        String   @id @default(uuid())
+  question  String
+  answer    String   // Storing simple string for exact match as requested (hash recommended usually but '1 word answer' implies specific text)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("security_questions")
+}
+
+model Role {
+  id          String   @id @default(uuid())
+  name        String   @unique // e.g., "SUPER_ADMIN"
+  description String?
+  isStatic    Boolean  @default(false) // If true, cannot be deleted (e.g. SUPER_ADMIN)
+  
+  permissions RolePermission[]
+  admins      Admin[]
+  
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("roles")
+}
+
+model Permission {
+  id          String   @id @default(uuid())
+  slug        String   @unique // e.g., "admin.create"
+  description String?
+  category    String?  // Grouping (e.g., "User Management")
+  
+  roles       RolePermission[]
+
+  @@map("permissions")
+}
+
+model RolePermission {
+  roleId       String @map("role_id")
+  permissionId String @map("permission_id")
+  
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@map("role_permissions")
+}
+
+model ValidatorNomination {
+  id                String           @id @default(uuid())
+  email             String           @unique
+  firstName         String
+  lastName          String
+  mobileNumber      String?
+  country           String?
+  nominationDetails Json
+  status            NominationStatus @default(SUBMITTED)
+  validatorId       String?          @unique @map("validator_id")
+  adminRemarks      String?
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+
+  @@map("validator_nominations")
+}
+
+enum NominationStatus {
+  SUBMITTED
+  UNDER_REVIEW
+  APPROVED
+  REJECTED
+}

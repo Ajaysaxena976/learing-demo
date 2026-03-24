@@ -1,0 +1,296 @@
+{
+    "root": true,
+    "ignorePatterns": [
+        "**/*",
+        "!**/*",
+        "tools/**/files"
+    ],
+    "plugins": [
+        "@nx"
+    ],
+    "parser": "@typescript-eslint/parser",
+    "parserOptions": {
+        "project": "./tsconfig.base.json"
+    },
+    "overrides": [
+        {
+            "files": [
+                "*.ts",
+                "*.tsx",
+                "*.js",
+                "*.jsx"
+            ],
+            "rules": {
+                "@nx/enforce-module-boundaries": [
+                    "error",
+                    {
+                        "enforceBuildableLibDependency": true,
+                        "allow": [],
+                        "depConstraints": [
+                            {
+                                "sourceTag": "layer:domain",
+                                "onlyDependOnLibsWithTags": [
+                                    "layer:domain",
+                                    "scope:shared"
+                                ]
+                            },
+                            {
+                                "sourceTag": "layer:application",
+                                "onlyDependOnLibsWithTags": [
+                                    "layer:domain",
+                                    "scope:shared",
+                                    "layer:application"
+                                ]
+                            },
+                            {
+                                "sourceTag": "layer:infrastructure",
+                                "onlyDependOnLibsWithTags": [
+                                    "layer:domain",
+                                    "layer:infrastructure",
+                                    "scope:shared"
+                                ]
+                            },
+                            {
+                                "sourceTag": "layer:api",
+                                "onlyDependOnLibsWithTags": [
+                                    "layer:application",
+                                    "scope:shared"
+                                ]
+                            },
+                            {
+                                "sourceTag": "layer:projections",
+                                "onlyDependOnLibsWithTags": [
+                                    "scope:shared"
+                                ]
+                            },
+                            {
+                                "sourceTag": "scope:shared",
+                                "onlyDependOnLibsWithTags": [
+                                    "scope:shared"
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "no-process-env": "error"
+            }
+        },
+        {
+            "files": [
+                "*.ts",
+                "*.tsx"
+            ],
+            "rules": {
+                "no-restricted-imports": [
+                    "error",
+                    {
+                        "patterns": [
+                            {
+                                "group": [
+                                    "@prisma/client",
+                                    "**/prisma/generated/**"
+                                ],
+                                "message": "Direct Prisma usage is ONLY allowed in src/infrastructure/db/prisma.ts or src/infrastructure/db/repositories/*. Use Case Handlers should use Repositories."
+                            }
+                        ]
+                    }
+                ],
+                "no-restricted-syntax": [
+                    "error",
+                    {
+                        "selector": "NewExpression[callee.name='PrismaClient']",
+                        "message": "Manual instantiation of PrismaClient is FORBIDDEN. Use the singleton exported from src/infrastructure/db/prisma.ts"
+                    }
+                ]
+            }
+        },
+        {
+            "files": [
+                "**/infrastructure/db/prisma.ts",
+                "**/infrastructure/db/repositories/**/*.ts"
+            ],
+            "rules": {
+                "no-restricted-imports": "off"
+            }
+        },
+        {
+            "files": [
+                "**/infrastructure/db/prisma.ts"
+            ],
+            "rules": {
+                "no-restricted-syntax": "off"
+            }
+        },
+        {
+            "files": [
+                "**/domain/**/*.ts"
+            ],
+            "rules": {
+                "no-restricted-imports": [
+                    "error",
+                    {
+                        "patterns": [
+                            {
+                                "group": [
+                                    "**/infrastructure/**",
+                                    "**/application/**",
+                                    "**/api/**",
+                                    "@prisma/client",
+                                    "**/prisma/generated/**"
+                                ],
+                                "message": "Domain layer must be pure (cannot import infra, app, api, or database clients)."
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "files": [
+                "**/projections/**/*.ts",
+                "**/api/**/*.ts",
+                "**/controllers/**/*.ts",
+                "**/routes/**/*.ts",
+                "**/consumers/**/*.ts"
+            ],
+            "rules": {
+                "no-restricted-imports": [
+                    "error",
+                    {
+                        "patterns": [
+                            {
+                                "group": [
+                                    "@prisma/client",
+                                    "**/prisma/generated/**"
+                                ],
+                                "message": "Prisma is FORBIDDEN in Projections, API, and Consumers. Use Raw SQL or Repositories."
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "files": [
+                "**/application/**/*.ts"
+            ],
+            "rules": {
+                "no-restricted-imports": [
+                    "error",
+                    {
+                        "patterns": [
+                            {
+                                "group": [
+                                    "**/infrastructure/**",
+                                    "**/api/**"
+                                ],
+                                "message": "Application layer cannot import infrastructure (except repositories) or api."
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "files": [
+                "**/infrastructure/**/*.ts"
+            ],
+            "rules": {
+                "no-restricted-imports": [
+                    "error",
+                    {
+                        "patterns": [
+                            {
+                                "group": [
+                                    "**/api/**"
+                                ],
+                                "message": "Infrastructure layer cannot import api."
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "files": [
+                "**/api/**/*.ts"
+            ],
+            "rules": {
+                "no-restricted-imports": [
+                    "error",
+                    {
+                        "paths": [
+                            {
+                                "name": "kafkajs",
+                                "message": "Direct kafkajs imports are FORBIDDEN. Use @platform/kafka."
+                            }
+                        ],
+                        "patterns": [
+                            {
+                                "group": [
+                                    "**/infrastructure/**",
+                                    "**/domain/**"
+                                ],
+                                "message": "API layer can only import application layer."
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "files": [
+                "libs/**/*.ts"
+            ],
+            "rules": {
+                "no-restricted-imports": [
+                    "error",
+                    {
+                        "patterns": [
+                            {
+                                "group": [
+                                    "@prisma/client",
+                                    "**/prisma/generated/**"
+                                ],
+                                "message": "Shared libraries (libs/**) are FORBIDDEN from importing Prisma. Keep libs database-agnostic."
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "files": [
+                "**/apps/**"
+            ],
+            "rules": {
+                "no-restricted-imports": [
+                    "error",
+                    {
+                        "patterns": [
+                            {
+                                "group": [
+                                    "**/apps/**"
+                                ],
+                                "message": "Direct app-to-app imports are forbidden."
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "files": [
+                "**/config/env.ts",
+                "**/bootstrap.ts",
+                "**/main.ts",
+                "**/test/**",
+                "**/*.spec.ts"
+            ],
+            "rules": {
+                "no-process-env": "off",
+                "no-restricted-imports": "off"
+            }
+        }
+    ]
+}

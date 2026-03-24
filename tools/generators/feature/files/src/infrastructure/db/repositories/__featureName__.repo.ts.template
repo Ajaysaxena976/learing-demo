@@ -1,0 +1,5 @@
+export const <%= featureClassName %>Repo = {
+    save: async (entity: any, trx: any) => {
+        console.log('Saving entity to DB with transaction');
+    }
+};

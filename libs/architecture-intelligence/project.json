@@ -1,0 +1,27 @@
+{
+  "name": "architecture-intelligence",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/architecture-intelligence/src",
+  "projectType": "library",
+  "tags": [
+    "scope:shared",
+    "layer:shared"
+  ],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "outputPath": "dist/libs/architecture-intelligence",
+        "rootDir": ".",
+        "main": "libs/architecture-intelligence/src/index.ts",
+        "tsConfig": "libs/architecture-intelligence/tsconfig.lib.json",
+        "assets": [
+          "libs/architecture-intelligence/*.md"
+        ]
+      }
+    }
+  }
+}

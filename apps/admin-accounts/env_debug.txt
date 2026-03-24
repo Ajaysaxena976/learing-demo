@@ -1,0 +1,32 @@
+﻿# PORT=3005
+# KEYCLOAK_BASE_URL=https://keycloak.magnummeta.xyz
+# KEYCLOAK_REALM=magnum
+# KEYCLOAK_CLIENT_ID=admin-app
+# KEYCLOAK_CLIENT_SECRET=1kuZkKx9isN0eNd7Zeaj4Z1lJFcujKe5
+
+# DATABASE_URL="postgresql://develearning-meta:cRLrtTvTKCcv9kWnm@18.190.22.131:5432/magnummetapg?schema=public"
+# DB_HOST=18.190.22.131
+# DB_PORT=5432
+# DB_USER=develearning-meta
+# DB_PASSWORD=cRLrtTvTKCcv9kWnm
+# DB_NAME=magnummetapg
+# KAFKA_BROKERS=18.190.22.131:9092
+
+
+
+NODE_ENV=development
+PORT=3005
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_USER=admin
+DB_PASSWORD=password
+DB_NAME=magnum
+DATABASE_URL=postgresql://admin:password@127.0.0.1:5432/magnum?schema=public
+KAFKA_BROKERS=localhost:9092
+ 
+KEYCLOAK_BASE_URL=http://localhost:8080
+KEYCLOAK_REALM=magnum
+KEYCLOAK_CLIENT_ID=accounts-service
+KEYCLOAK_CLIENT_SECRET=
+KEYCLOAK_ADMIN_USER=admin
+KEYCLOAK_ADMIN_PASSWORD=admin

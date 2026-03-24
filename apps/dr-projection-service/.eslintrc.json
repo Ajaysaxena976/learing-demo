@@ -1,0 +1,24 @@
+{
+    "extends": [
+        "../../.eslintrc.json"
+    ],
+    "ignorePatterns": [
+        "!**/*"
+    ],
+    "overrides": [
+        {
+            "files": [
+                "*.ts",
+                "*.tsx",
+                "*.js",
+                "*.jsx"
+            ],
+            "parserOptions": {
+                "project": [
+                    "apps/dr-projection-service/tsconfig.*?.json"
+                ]
+            },
+            "rules": {}
+        }
+    ]
+}

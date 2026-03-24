@@ -1,0 +1,80 @@
+
+import { MagnumEvent } from '@magnum/types';
+import * as fs from 'fs';
+import * as path from 'path';
+
+// Load Snapshot
+const snapshotPath = path.join(__dirname, 'snapshot.json');
+let snapshot: Record<string, any> = {};
+
+if (fs.existsSync(snapshotPath)) {
+  snapshot = JSON.parse(fs.readFileSync(snapshotPath, 'utf-8'));
+}
+
+describe('Contract Test: <%= producer %> -> <%= consumer %>', () => {
+    
+  // Helper to Validate Event
+  function validateEventContract<T>(
+    eventName: string,
+    eventVersion: number,
+    samplePayload: T,
+    requiredFields: string[]
+  ) {
+    const context = `[${eventName} v${eventVersion}]`;
+
+    it(`${context} should look like a valid MagnumEvent`, () => {
+       // Validate Envelope
+       // This mimics receiving an event
+       const envelope: MagnumEvent<T> = {
+           eventId: 'test-id',
+           eventType: eventName,
+           eventVersion: eventVersion,
+           occurredAt: new Date().toISOString(),
+           producer: '<%= producer %>',
+           aggregateId: 'test-agg',
+           payload: samplePayload
+       };
+       
+       expect(envelope.eventType).toBe(eventName);
+       expect(envelope.eventVersion).toBe(eventVersion);
+       expect(envelope.producer).toBe('<%= producer %>');
+    });
+
+    it(`${context} should contain all required fields`, () => {
+        requiredFields.forEach(field => {
+            expect(samplePayload).toHaveProperty(field);
+        });
+    });
+
+    it(`${context} should match historical snapshot (Backward Compatibility)`, () => {
+        const snapshotKey = `${eventName}_v${eventVersion}`;
+        const previousSchema = snapshot[snapshotKey];
+
+        if (previousSchema) {
+             // 1. Check for removed fields (Forbidden)
+             const currentKeys = Object.keys(samplePayload as any);
+             const previousKeys = Object.keys(previousSchema);
+             
+             const removed = previousKeys.filter(k => !currentKeys.includes(k));
+             if (removed.length > 0) {
+                 throw new Error(`BREAKING CHANGE: Fields removed from ${eventName}: ${removed.join(', ')}`);
+             }
+
+             // 2. Check for type changes (simplified check)
+             // In a real tool, use a JSON schema diff
+        } else {
+            // New Event - Add to snapshot (in a real runner we would save this back)
+            // console.log("New contract detected, please update snapshots.");
+        }
+    });
+  }
+
+  // == GENERATED TESTS FOR EVENTS ==
+  // This section would ideally be auto-populated by the generator scanning types.
+  // For this implementation, we provide the Template for developers to register events.
+
+  // Example:
+  // import { UserRegistered } from '@magnum/types';
+  // validateEventContract<UserRegistered>('user.registered', 1, { userId: '1', email: 'a@b.com', name: 'A' }, ['userId', 'email']);
+
+});

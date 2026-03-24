@@ -1,0 +1,8 @@
+{
+  "index": "skills",
+  "body": {
+    "query": {
+      "match_all": {}
+    }
+  }
+}

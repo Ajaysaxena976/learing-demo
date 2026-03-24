@@ -1,0 +1,9 @@
+{
+  "type": "record",
+  "name": "RewardCalculated",
+  "fields": [
+    {"name": "userId", "type": "string"},
+    {"name": "amount", "type": "double"},
+    {"name": "reason", "type": "string"}
+  ]
+}

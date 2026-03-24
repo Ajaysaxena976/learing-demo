@@ -1,0 +1,27 @@
+{
+  "name": "swagger-utils",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/swagger-utils/src",
+  "projectType": "library",
+  "tags": [
+    "scope:shared",
+    "layer:shared"
+  ],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "outputPath": "dist/libs/swagger-utils",
+        "rootDir": ".",
+        "main": "libs/swagger-utils/src/index.ts",
+        "tsConfig": "libs/swagger-utils/tsconfig.lib.json",
+        "assets": [
+          "libs/swagger-utils/*.md"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "observability",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/observability/src",
+  "projectType": "library",
+  "tags": [
+    "scope:shared",
+    "layer:shared"
+  ],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "outputPath": "dist/libs/observability",
+        "rootDir": ".",
+        "tsConfig": "libs/observability/tsconfig.json",
+        "packageJson": "libs/observability/package.json",
+        "main": "libs/observability/src/index.ts",
+        "assets": [
+          "libs/observability/*.md"
+        ]
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": [
+        "{options.outputFile}"
+      ],
+      "options": {
+        "lintFilePatterns": [
+          "libs\\observability/**/*.ts"
+        ]
+      }
+    }
+  }
+}

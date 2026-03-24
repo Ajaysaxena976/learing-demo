@@ -1,0 +1,8 @@
+export class <%= featureClassName %> {
+  public readonly type = '<%= featureClassName %>';
+
+  constructor(public readonly payload: any) {
+      // Immutable command
+      Object.freeze(this);
+  }
+}

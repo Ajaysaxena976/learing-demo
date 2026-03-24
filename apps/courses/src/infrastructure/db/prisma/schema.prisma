@@ -1,0 +1,48 @@
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated"
+}
+
+model Outbox {
+  id            String   @id @default(uuid())
+  aggregate_type String
+  aggregate_id   String
+  event_type     String
+  payload        Json
+  metadata       Json?
+  published      Boolean  @default(false)
+  created_at     DateTime @default(now())
+
+  @@index([published, created_at])
+  @@map("outbox")
+}
+
+model ConsumerOffsets {
+  topic     String
+  partition Int
+  offset    BigInt
+  updated_at DateTime @default(now())
+
+  @@id([topic, partition])
+  @@map("consumer_offsets")
+}
+
+// Add domain specific models below
+
+model Course {
+  id          String   @id @default(uuid())
+  title       String
+  description String?
+  status      String   @default("DRAFT")
+  instructorId String
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+
+  @@map("courses")
+}

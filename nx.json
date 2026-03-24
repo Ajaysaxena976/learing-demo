@@ -1,0 +1,128 @@
+{
+  "$schema": "./node_modules/nx/schemas/nx-schema.json",
+  "cli": {
+    "packageManager": "npm"
+  },
+  "npmScope": "platform",
+  "workspaceLayout": {
+    "appsDir": "apps",
+    "libsDir": "libs"
+  },
+  "affected": {
+    "defaultBase": "main"
+  },
+  "tasksRunnerOptions": {
+    "default": {
+      "runner": "nx/tasks-runners/default",
+      "options": {
+        "cacheableOperations": [
+          "build",
+          "test",
+          "lint",
+          "contract-test",
+          "prisma:generate"
+        ]
+      }
+    }
+  },
+  "targetDefaults": {
+    "build": {
+      "dependsOn": [
+        "^build",
+        "prisma:generate"
+      ],
+      "inputs": [
+        "production",
+        "^production"
+      ]
+    },
+    "lint": {
+      "inputs": [
+        "default",
+        "^production"
+      ],
+      "dependsOn": [
+        "architecture-check"
+      ]
+    },
+    "architecture-check": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npx ts-node tools/scripts/check-architecture.ts"
+      }
+    },
+    "contract-test": {
+      "inputs": [
+        "default",
+        "^production"
+      ],
+      "cache": true
+    },
+    "prisma:generate": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npx prisma generate --schema={projectRoot}/src/infrastructure/db/prisma/schema.prisma --quiet",
+        "envFile": "{projectRoot}/.env"
+      },
+      "cache": true,
+      "inputs": [
+        "{projectRoot}/src/infrastructure/db/prisma/schema.prisma"
+      ]
+    },
+    "prisma:migrate": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npx prisma migrate dev --schema={projectRoot}/src/infrastructure/db/prisma/schema.prisma",
+        "envFile": "{projectRoot}/.env"
+      }
+    },
+    "prisma:push": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npx prisma db push --schema={projectRoot}/src/infrastructure/db/prisma/schema.prisma --quiet",
+        "envFile": "{projectRoot}/.env"
+      }
+    },
+    "prisma:deploy": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npx prisma migrate deploy --schema={projectRoot}/src/infrastructure/db/prisma/schema.prisma",
+        "envFile": "{projectRoot}/.env"
+      }
+    },
+    "@nx/js:tsc": {
+      "cache": true,
+      "dependsOn": [
+        "^build"
+      ],
+      "inputs": [
+        "default",
+        "^default"
+      ]
+    }
+  },
+  "projects": {},
+  "plugins": [
+    {
+      "plugin": "@nx/eslint/plugin",
+      "options": {
+        "targetName": "lint",
+        "extensions": [
+          "ts",
+          "tsx",
+          "js",
+          "jsx",
+          "html",
+          "vue"
+        ]
+      }
+    },
+    {
+      "plugin": "@nx/jest/plugin",
+      "options": {
+        "targetName": "test"
+      }
+    }
+  ],
+  "nxCloudAccessToken": "MzgxMzIyYTItOWU3Zi00ZGY1LWEwNjktOGExOWRkNTM0OWY3fHJlYWQtd3JpdGU="
+}

@@ -1,0 +1,14 @@
+node_modules
+dist
+coverage
+.git
+.github
+.vscode
+.idea
+.agent
+*.log
+.env
+.DS_Store
+generated
+tmp
+apps/**/src/infrastructure/db/prisma/generated

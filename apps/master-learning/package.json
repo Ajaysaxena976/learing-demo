@@ -1,0 +1,27 @@
+{
+  "name": "@magnum/master-learning",
+  "version": "1.0.0",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "npx prisma migrate deploy --schema=./src/infrastructure/db/prisma/schema.prisma && npx prisma generate --schema=./src/infrastructure/db/prisma/schema.prisma && node ../../dist/apps/master-learning/main.js",
+    "dev": "ts-node src/main.ts"
+  },
+  "dependencies": {
+    "@magnum/types": "workspace:*",
+    "@magnum/kafka": "workspace:*",
+    "dotenv": "^16.0.3",
+    "@magnum/observability": "workspace:*",
+    "@platform/bootstrap": "workspace:*",
+    "@platform/architecture-intelligence": "workspace:*",
+    "@platform/self-healing": "workspace:*",
+    "express": "^4.18.2",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "@types/node": "^20.0.0",
+    "@types/express": "^4.17.17",
+    "@types/uuid": "^9.0.1"
+  }
+}

@@ -1,0 +1,22 @@
+{
+    "$schema": "http://json-schema.org/schema",
+    "cli": "nx",
+    "$id": "ContractTest",
+    "type": "object",
+    "properties": {
+        "producer": {
+            "type": "string",
+            "description": "The name of the producer service",
+            "x-prompt": "Which service is the producer?"
+        },
+        "consumer": {
+            "type": "string",
+            "description": "The name of the consumer service",
+            "x-prompt": "Which service is the consumer?"
+        }
+    },
+    "required": [
+        "producer",
+        "consumer"
+    ]
+}

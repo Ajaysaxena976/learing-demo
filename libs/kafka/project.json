@@ -1,0 +1,39 @@
+{
+  "name": "kafka",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/kafka/src",
+  "projectType": "library",
+  "tags": [
+    "scope:shared",
+    "layer:shared"
+  ],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "outputPath": "dist/libs/kafka",
+        "rootDir": ".",
+        "tsConfig": "libs/kafka/tsconfig.json",
+        "packageJson": "libs/kafka/package.json",
+        "main": "libs/kafka/src/index.ts",
+        "assets": [
+          "libs/kafka/*.md"
+        ]
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": [
+        "{options.outputFile}"
+      ],
+      "options": {
+        "lintFilePatterns": [
+          "libs\\kafka/**/*.ts"
+        ]
+      }
+    }
+  }
+}
